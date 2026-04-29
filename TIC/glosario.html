@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Solutions | Glosario</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505; --surface: rgba(20, 20, 30, 0.7);
+            --accent1: #00f2fe; --accent2: #7000ff; --accent3: #00ff87; --accent4: #ff0080;
+            --text: #e2e8f0; --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3 { font-family: 'Orbitron', sans-serif; }
+
+        /* Fondo Animado */
+        .bg-mesh { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(112, 0, 255, 0.08) 0%, transparent 50%);
+            background-size: 200% 200%; animation: pulseBg 15s ease infinite; }
+        @keyframes pulseBg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Navbar */
+        nav { position: sticky; top: 0; display: flex; justify-content: space-around; padding: 20px; background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); border-bottom: 2px solid var(--accent1); z-index: 1000; }
+        nav .logo { font-family: 'Orbitron', sans-serif; font-weight: 900; background: linear-gradient(to right, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.5rem; }
+        nav ul { display: flex; gap: 30px; list-style: none; }
+        nav a { color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent1); text-shadow: 0 0 10px var(--accent1); }
+
+        /* Header */
+        .header { text-align: center; padding: 80px 20px 40px; }
+        .header h1 { font-size: 3.5rem; color: var(--accent2); text-shadow: 0 0 20px rgba(112,0,255,0.5); text-transform: uppercase; margin-bottom: 10px; }
+        .header p { font-size: 1.2rem; color: var(--accent1); letter-spacing: 2px; }
+
+        .container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+
+        /* Grid de Glosario */
+        .glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 25px; margin-bottom: 50px; }
+        
+        .term-card { background: var(--surface); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 25px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+        .term-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .term-card::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; }
+        
+        /* Rotación de colores Neón */
+        .term-card:nth-child(4n+1)::before { background: var(--accent1); box-shadow: 0 0 15px var(--accent1); }
+        .term-card:nth-child(4n+1) h3 { color: var(--accent1); }
+        
+        .term-card:nth-child(4n+2)::before { background: var(--accent2); box-shadow: 0 0 15px var(--accent2); }
+        .term-card:nth-child(4n+2) h3 { color: var(--accent2); }
+        
+        .term-card:nth-child(4n+3)::before { background: var(--accent3); box-shadow: 0 0 15px var(--accent3); }
+        .term-card:nth-child(4n+3) h3 { color: var(--accent3); }
+        
+        .term-card:nth-child(4n+4)::before { background: var(--accent4); box-shadow: 0 0 15px var(--accent4); }
+        .term-card:nth-child(4n+4) h3 { color: var(--accent4); }
+
+        .term-card h3 { font-size: 1.4rem; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; }
+        .letter-badge { font-family: 'Segoe UI', sans-serif; background: rgba(255,255,255,0.1); color: #fff; padding: 2px 8px; border-radius: 5px; font-size: 0.9rem; }
+        
+        .external-source { margin-top: 15px; padding-top: 15px; border-top: 1px dashed rgba(255,255,255,0.1); font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .cite { font-size: 0.7em; opacity: 0.3; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh"></div>
+
+    <nav>
+        <div class="logo">Nexus Solutions</div>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="glosario.html" class="active">Glosario TIC</a></li>
+            <li><a href="desarrollo.html">Desarrollo TP</a></li>
+        </ul>
+    </nav>
+
+    <header class="header reveal">
+        <h1>Glosario Técnico</h1>
+        <p>TÉRMINOS FUNDAMENTALES (ORDEN ALFABÉTICO)</p>
+    </header>
+
+    <main class="container">
+        <div class="glossary-grid">
+            
+            <div class="term-card reveal">
+                <h3>Brecha Digital <span class="letter-badge">B</span></h3>
+                <p>Hace referencia a la desigualdad en el acceso, uso o impacto de las Tecnologías de la Información y la Comunicación (TIC) entre diferentes grupos sociales, económicos o geográficos.</p>
+                <div class="external-source">Nota: Concepto no presente en el TP. Fuente consultada: Wikipedia.</div>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Caja Negra <span class="letter-badge">C</span></h3>
+                <p>Es como ver un proceso con sus entradas y salidas pero no podemos ver o no nos interesa saber que es lo que pasó dentro de ese proceso sino que nos interesa más su salida <span class="cite">[cite: 84]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Dato <span class="letter-badge">D</span></h3>
+                <p>Los datos son un conjunto de hechos discretos, aislados y objetivos, que por si solos no generan un valor <span class="cite">[cite: 4]</span>. Son la materia prima fundamental que el sistema requiere captar dentro del entorno para procesarla <span class="cite">[cite: 5]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Entropía <span class="letter-badge">E</span></h3>
+                <p>Es la tendencia que tiene un sistema al caos o al desorden <span class="cite">[cite: 80]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Feedback <span class="letter-badge">F</span></h3>
+                <p>Información de retorno que recibimos del mundo como consecuencia de nuestras acciones, y que usamos para decidir qué hacer después <span class="cite">[cite: 86]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Información <span class="letter-badge">I</span></h3>
+                <p>Es el resultado de tomar los datos, ordenarlos y procesarlos para que tengan sentido <span class="cite">[cite: 7]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Informática <span class="letter-badge">I</span></h3>
+                <p>Disciplina que se encarga del procesamiento automático de la información mediante el uso de computadoras <span class="cite">[cite: 15]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Negentropía <span class="letter-badge">N</span></h3>
+                <p>Mecanismo que utilizan los sistemas para contrarrestar el desorden de la entropía, importando energía, información u orden desde su entorno <span class="cite">[cite: 81]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Resultado <span class="letter-badge">R</span></h3>
+                <p>Salida que da un sistema luego de haber procesado los datos <span class="cite">[cite: 10]</span>. Son el objetivo que se busca al trabajar con ellos <span class="cite">[cite: 12]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Sinergia <span class="letter-badge">S</span></h3>
+                <p>Nos dice que el comportamiento de un sistema no puede explicarse simplemente analizando las partes, sino teniendo en cuenta cómo se relacionan <span class="cite">[cite: 82]</span>. "El todo es más que la suma de sus partes" <span class="cite">[cite: 83]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Sistema <span class="letter-badge">S</span></h3>
+                <p>Es un conjunto de componentes o elementos que se relacionan entre sí y cooperan para alcanzar un objetivo en común <span class="cite">[cite: 75]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Subsistema <span class="letter-badge">S</span></h3>
+                <p>Es un sistema que a la vez es parte de un sistema mayor <span class="cite">[cite: 77]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Telecomunicaciones <span class="letter-badge">T</span></h3>
+                <p>Área que estudia la transmisión de información a distancia a través de medios electrónicos <span class="cite">[cite: 148]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>Telemática <span class="letter-badge">T</span></h3>
+                <p>Disciplina que surge de la integración entre la informática y las telecomunicaciones <span class="cite">[cite: 35]</span>. Permite que computadoras se comuniquen entre sí para intercambiar datos de forma eficiente <span class="cite">[cite: 37]</span>.</p>
+            </div>
+
+            <div class="term-card reveal">
+                <h3>TIC <span class="letter-badge">T</span></h3>
+                <p>Tecnologías de la Información y la Comunicación: conjunto de herramientas y sistemas que permiten crear, procesar, almacenar y transmitir información mediante dispositivos electrónicos y redes <span class="cite">[cite: 130]</span>.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>

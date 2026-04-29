@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Solutions | Presentación</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Segoe+UI:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505; --surface: rgba(20, 20, 30, 0.7);
+            --accent1: #00f2fe; --accent2: #7000ff; --accent3: #00ff87; --accent4: #ff0080;
+            --text: #e2e8f0; --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Segoe UI', sans-serif; overflow-x: hidden; line-height: 1.6; }
+        h1, h2, h3, h4 { font-family: 'Orbitron', sans-serif; }
+
+        /* Fondo Animado */
+        .bg-mesh { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1;
+            background: radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 85% 30%, rgba(112, 0, 255, 0.08) 0%, transparent 50%);
+            background-size: 200% 200%; animation: pulseBg 15s ease infinite; }
+        @keyframes pulseBg { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        /* Navbar */
+        nav { position: sticky; top: 0; display: flex; justify-content: space-around; padding: 20px; background: rgba(0,0,0,0.85); backdrop-filter: blur(15px); border-bottom: 2px solid var(--accent1); z-index: 1000; }
+        nav .logo { font-family: 'Orbitron', sans-serif; font-weight: 900; background: linear-gradient(to right, var(--accent1), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.5rem; }
+        nav ul { display: flex; gap: 30px; list-style: none; }
+        nav a { color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; letter-spacing: 1px; transition: 0.3s; }
+        nav a:hover, nav a.active { color: var(--accent1); text-shadow: 0 0 10px var(--accent1); }
+
+        /* Hero / Header */
+        .header { text-align: center; padding: 100px 20px 40px; min-height: 60vh; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .header h1 { font-size: 5rem; background: linear-gradient(to right, var(--accent1), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; margin-bottom: 10px; animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { filter: drop-shadow(0 0 10px rgba(0,242,254,0.5)); } to { filter: drop-shadow(0 0 25px rgba(0,255,135,0.8)); } }
+        .header p { font-size: 1.5rem; color: var(--text-muted); letter-spacing: 4px; text-transform: uppercase; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .section-title { font-size: 2.5rem; display: flex; align-items: center; justify-content: center; gap: 15px; margin: 40px 0 30px; color: #fff; }
+        .section-title::before, .section-title::after { content: ''; width: 50px; height: 3px; background: var(--accent1); box-shadow: 0 0 10px var(--accent1); }
+
+        /* Tarjetas Neón */
+        .glass-card { background: var(--surface); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.05); border-radius: 15px; padding: 30px; position: relative; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+        .glass-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .glass-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; }
+        .bd-cyan::before { background: var(--accent1); box-shadow: 0 0 15px var(--accent1); }
+        .bd-purple::before { background: var(--accent2); box-shadow: 0 0 15px var(--accent2); }
+
+        /* Grid Integrantes */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-bottom: 60px; }
+        .member-card { text-align: center; }
+        .avatar { width: 120px; height: 120px; margin: 0 auto 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: bold; border: 2px solid; background: rgba(0,0,0,0.5); }
+        .avatar-1 { border-color: var(--accent1); color: var(--accent1); box-shadow: 0 0 20px rgba(0,242,254,0.4); }
+        .avatar-2 { border-color: var(--accent2); color: var(--accent2); box-shadow: 0 0 20px rgba(112,0,255,0.4); }
+        
+        .role-badge { display: inline-block; padding: 5px 15px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; margin-top: 10px; background: rgba(255,255,255,0.05); }
+        
+        /* Detalles Materia */
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .course-item h4 { color: var(--accent3); margin-bottom: 5px; font-size: 1.2rem; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh"></div>
+
+    <nav>
+        <div class="logo">Nexus Solutions</div>
+        <ul>
+            <li><a href="index.html" class="active">Inicio</a></li>
+            <li><a href="glosario.html">Glosario TIC</a></li>
+            <li><a href="desarrollo.html">Desarrollo TP</a></li>
+        </ul>
+    </nav>
+
+    <header class="header reveal">
+        <p>Sistemas e Informática</p>
+        <h1>Nexus Solutions</h1>
+        <p style="font-size: 1rem; color: var(--text); max-width: 600px; margin-top: 20px; text-transform: none; letter-spacing: 1px;">
+            Equipo de trabajo enfocado en la aplicación de tecnologías y sistemas de información.
+        </p>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title reveal">INTEGRANTES</h2>
+        <div class="team-grid">
+            <div class="glass-card member-card bd-cyan reveal">
+                <div class="avatar avatar-1">MC</div>
+                <h3>Caballero, Maximiliano Iván</h3>
+                <p style="color: var(--text-muted); margin-top: 5px;"><strong>LU:</strong> [Completar LU]</p>
+                <div class="role-badge" style="color: var(--accent1); border: 1px solid var(--accent1);">Desarrollo Web y Sistemas</div>
+            </div>
+            
+            <div class="glass-card member-card bd-purple reveal">
+                <div class="avatar avatar-2">AA</div>
+                <h3>Arce, Alejandro</h3>
+                <p style="color: var(--text-muted); margin-top: 5px;"><strong>LU:</strong> [Completar LU]</p>
+                <div class="role-badge" style="color: var(--accent2); border: 1px solid var(--accent2);">Análisis y Gestión de Datos</div>
+            </div>
+        </div>
+
+        <h2 class="section-title reveal">DATOS ACADÉMICOS</h2>
+        <div class="glass-card bd-purple reveal" style="border-top-color: var(--accent3);">
+            <div class="course-grid">
+                <div class="course-item">
+                    <h4>Materia</h4>
+                    <p>Teoría de la Información y la Comunicación</p>
+                </div>
+                <div class="course-item">
+                    <h4>Carrera</h4>
+                    <p>Ingeniería en Computación (4to Año)</p>
+                </div>
+                <div class="course-item">
+                    <h4>Comisión</h4>
+                    <p>[Completar]</p>
+                </div>
+                <div class="course-item">
+                    <h4>Docentes</h4>
+                    <p>[Completar]</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>
